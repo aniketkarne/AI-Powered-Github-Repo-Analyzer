@@ -1,5 +1,10 @@
 # Render.com Blueprint
-# Deploy: render blue print create render.yaml
+# Deploy: connect this repo in the Render dashboard and create a Blueprint
+# from this file (render.yaml at the repo root is the blueprint definition).
+#
+# The build context MUST be backend/: backend/Dockerfile COPYs requirements.txt
+# and app/ from its own directory, and Render defaults dockerContext to the
+# repo root, which breaks every COPY in the Dockerfile.
 
 services:
   - type: web
@@ -8,6 +13,8 @@ services:
     region: oregon
     plan: free
     dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
     envVars:
       - key: GITHUB_TOKEN
         sync: false

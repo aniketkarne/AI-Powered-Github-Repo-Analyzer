@@ -89,6 +89,10 @@ REDIS_URL=redis://localhost:6379/0
   Body: `{ "question": "your question here" }`  
   Response: `{ "answer": "AI response" }`
 
+## Deploy (Render)
+
+`render.yaml` at the repo root is the Render blueprint. Create a Blueprint from it in the Render dashboard — it builds `backend/Dockerfile` with `backend/` as the Docker build context (required: the Dockerfile copies `requirements.txt` from its own directory) and health-checks `/health`. Set `GITHUB_TOKEN` and `OPENAI_API_KEY` in the dashboard when prompted.
+
 ## Contributing
 1. Fork the repository  
 2. Create a feature branch (`git checkout -b feature/XYZ`)  

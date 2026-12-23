@@ -1,0 +1,38 @@
+name: env-example contract
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/.env.example"
+      - "backend/tests/test_env_example.py"
+      - ".github/workflows/env-example.yml"
+  pull_request:
+    paths:
+      - "backend/.env.example"
+      - "backend/tests/test_env_example.py"
+      - ".github/workflows/env-example.yml"
+
+jobs:
+  env-example:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install pytest
+        run: python -m pip install --upgrade pip pytest
+
+      # The module is stdlib-only and imports nothing from app.*, so it runs
+      # without installing the backend's dependencies.
+      - name: Run env example contract tests
+        working-directory: backend
+        run: python -m pytest tests/test_env_example.py -v
